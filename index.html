@@ -240,6 +240,63 @@ a:hover { text-decoration: underline; }
     margin-bottom: 10px;
 }
     
+
+/* Table of contents and quick navigation */
+html { scroll-behavior: smooth; scroll-padding-top: 24px; }
+[id] { scroll-margin-top: 24px; }
+.contents-box {
+    max-width: 760px;
+    margin: 35px auto 55px;
+    padding: 24px 26px;
+    background: #0b2440;
+    border: 1px solid #294663;
+    border-radius: 10px;
+}
+.contents-box h2 { margin: 0 0 8px; font-size: 25px; }
+.contents-box p { margin: 0 0 18px; font-size: 14px; opacity: .75; }
+.contents-links {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+}
+.contents-links a {
+    display: block;
+    padding: 11px 14px;
+    border: 1px solid #385875;
+    border-radius: 6px;
+    background: #123456;
+    color: #d6e4f0;
+    font-size: 15px;
+    line-height: 1.5;
+    text-decoration: none;
+    transition: background-color .2s, border-color .2s;
+}
+.contents-links a::after { content: "  ↓"; color: #e0a8bd; }
+.contents-links a:hover { background: #214766; border-color: #6685a3; text-decoration: none; }
+.quick-contents {
+    position: fixed;
+    right: 22px;
+    bottom: 22px;
+    z-index: 1000;
+    border: 1px solid #6685a3;
+    border-radius: 24px;
+    padding: 11px 17px;
+    background: rgba(185,220,245,.96);
+    color: #071a2f;
+    font-family: Verdana, sans-serif;
+    font-size: 13px;
+    font-weight: bold;
+    box-shadow: 0 4px 16px rgba(0,0,0,.28);
+}
+.quick-contents:hover { background: #d6e4f0; }
+@media (max-width: 600px) {
+    .contents-box { padding: 20px 16px; margin: 28px auto 42px; }
+    .contents-box h2 { font-size: 23px; }
+    .contents-links { grid-template-columns: 1fr; gap: 8px; }
+    .contents-links a { font-size: 16px; padding: 12px 14px; }
+    .quick-contents { right: 12px; bottom: 12px; padding: 11px 15px; }
+}
+
 </style>
 </head>
 
@@ -262,7 +319,7 @@ a:hover { text-decoration: underline; }
 
 <section>
  
-<h2>Welcome to My Meditation</h2>
+<h2 id="welcome">Welcome to My Meditation</h2>
 
 <p>
     This website is about learning to become calm, steady, and aware while still living your everyday life.
@@ -276,7 +333,26 @@ a:hover { text-decoration: underline; }
     I created this site to share what I've learned through my own experience and to offer a simple path for anyone who wants to develop greater calmness, awareness, and a better understanding of their thoughts, emotions, and actions.
 </p>
 
-    <h2>What You Will Discover</h2>
+<nav class="contents-box" id="english-contents" aria-label="Table of contents">
+    <h2>Table of Contents</h2>
+    <p>Choose a section to jump directly to it.</p>
+    <div class="contents-links">
+        <a href="#what-you-will-discover">What You Will Discover</a>
+        <a href="#basic-premise">Basic Premise</a>
+        <a href="#calmness">The Meditation Journey</a>
+        <a href="#thai-beyond-stillness">Going Beyond Stillness</a>
+        <a href="#going-deeper">The Advanced Journey</a>
+        <a href="#mind-soul-transformation">The Mind, Soul and the Transformation</a>
+        <a href="#the-being">The Being, Outlook and Life</a>
+        <a href="#summary">Summary</a>
+        <a href="#peace">Peace</a>
+        <a href="#questions">Questions &amp; Comments</a>
+        <a href="#books">Books by Charlie</a>
+        <a href="#support">Support My Meditation</a>
+    </div>
+</nav>
+
+    <h2 id="what-you-will-discover">What You Will Discover</h2>
 
 <ol>
     <li>
@@ -333,7 +409,7 @@ a:hover { text-decoration: underline; }
 </ul>
 
 <p>Meditation isn't about learning to stop thinking. It's about developing a mind that can think better when it needs to, and remain quiet when it doesn't.</p>
-<h3>1. Calmness <span class="info-icon" onclick="toggleDescription('calmness-description')">ⓘ</span></h3>
+<h3 id="calmness">1. Calmness <span class="info-icon" onclick="toggleDescription('calmness-description')">ⓘ</span></h3>
 <p id="calmness-description" class="description">Calmness creates the foundation for everything that follows.</p>
 <div class="extended-post">
     Calmness is the foundation of the meditation journey.
@@ -343,7 +419,7 @@ a:hover { text-decoration: underline; }
     <br><br><strong>Steadyness of mind.</strong>
 </div>
 
-<h3>2. Steadyness <span class="info-icon" onclick="toggleDescription('steadiness-description')">ⓘ</span></h3>
+<h3 id="steadiness">2. Steadyness <span class="info-icon" onclick="toggleDescription('steadiness-description')">ⓘ</span></h3>
 <p id="steadiness-description" class="description">Steadyness is learning to remain in the space created by calmness.</p>
 <div class="extended-post">
     Steadyness is about remaining in the space that calmness creates.
@@ -352,7 +428,7 @@ a:hover { text-decoration: underline; }
     <br><br>The mind becomes less reactive and you begin to have greater choice in how you respond to life.
 </div>
 
-<h3>3. Pure Consciousness <span class="info-icon" onclick="toggleDescription('pure-consciousness-description')">ⓘ</span></h3>
+<h3 id="pure-consciousness">3. Pure Consciousness <span class="info-icon" onclick="toggleDescription('pure-consciousness-description')">ⓘ</span></h3>
 <p id="pure-consciousness-description" class="description">Pure consciousness is not an empty mind. It is freedom from unnecessary mental activity.</p>
 <div class="extended-post">
     When the mind becomes calm and steady, something interesting begins to happen.
@@ -363,7 +439,7 @@ a:hover { text-decoration: underline; }
     <br><br>It becomes a natural by-product of a calm and steady mind.
 </div>
 
-<h3>4. Elevated Consciousness <span class="info-icon" onclick="toggleDescription('elevated-consciousness-description')">ⓘ</span></h3>
+<h3 id="elevated-consciousness">4. Elevated Consciousness <span class="info-icon" onclick="toggleDescription('elevated-consciousness-description')">ⓘ</span></h3>
 <p id="elevated-consciousness-description" class="description">Elevated consciousness is the freedom to experience life without being controlled by every thought, emotion or impulse.</p>
 <div class="extended-post">
     Elevated consciousness is not about escaping life.
@@ -442,7 +518,7 @@ a:hover { text-decoration: underline; }
 </section>
 </section>
 
-<h3>The Journey <span class="info-icon" onclick="toggleDescription('journey-description')">ⓘ</span></h3>
+<h3 id="meditation-journey">The Journey <span class="info-icon" onclick="toggleDescription('journey-description')">ⓘ</span></h3>
 <p id="journey-description" class="description">Meditation is a gradual journey from calmness to awareness, detachment and freedom.</p>
 <div class="extended-post">
     <strong>Let's Do Some Meditation</strong>
@@ -503,7 +579,7 @@ a:hover { text-decoration: underline; }
 
 <article class="soul-article">
 
-  <h2>The Mind, Soul and the Transformation</h2>
+  <h2 id="mind-soul-transformation">The Mind, Soul and the Transformation</h2>
 
   <section>
     <h2>The Mind</h2>
@@ -585,7 +661,7 @@ a:hover { text-decoration: underline; }
 
 
     
-<h3>1. The Being <span class="info-icon" onclick="toggleDescription('being-description')">ⓘ</span></h3>
+<h3 id="the-being">1. The Being <span class="info-icon" onclick="toggleDescription('being-description')">ⓘ</span></h3>
 <p id="being-description" class="description">This is the state that you carry into your everyday life.</p>
 <div class="extended-post">
     The Being is where awareness becomes part of how you live.
@@ -615,7 +691,7 @@ a:hover { text-decoration: underline; }
     <br><br>That is where the journey goes deeper.
 </div>
 
-<h3>2. The Outlook <span class="info-icon" onclick="toggleDescription('outlook-description')">ⓘ</span></h3>
+<h3 id="the-outlook">2. The Outlook <span class="info-icon" onclick="toggleDescription('outlook-description')">ⓘ</span></h3>
 <p id="outlook-description" class="description">This is how you experience and respond to life.</p>
 <div class="extended-post">
     The Outlook is how life is viewed from The Being.
@@ -646,7 +722,7 @@ a:hover { text-decoration: underline; }
     <br><br>That, to me, is The Outlook.
 </div>
 
-<h3>3. The Life <span class="info-icon" onclick="toggleDescription('life-description')">ⓘ</span></h3>
+<h3 id="the-life">3. The Life <span class="info-icon" onclick="toggleDescription('life-description')">ⓘ</span></h3>
 <p id="life-description" class="description">I truly hope that I have given you the tools and understanding to have a different take on viewing the world and life. The best of luck to you.</p>
 <div class="extended-post">
     <p>The Life is where becoming starts to change how you live.</p>
@@ -674,7 +750,7 @@ a:hover { text-decoration: underline; }
 </div>
 
     <section>
-        <h2>Summary</h2>
+        <h2 id="summary">Summary</h2>
         <p>Meditation is often presented as a way to relax, escape from stress, or find temporary peace.</p>
         <p>I see it differently.</p>
         <p>Meditation is a process of learning how the mind works, learning to recognize what is happening within it, and gradually developing the ability to remain steady rather than being controlled by every thought, emotion, or impulse.</p>
@@ -726,7 +802,7 @@ a:hover { text-decoration: underline; }
 
 
 <section class="extended-post">
-    <h2>Most Asked Questions</h2>
+    <h2 id="questions">Most Asked Questions</h2>
     <h3>Is this religious content?</h3>
     <p>This website is <strong>not teaching a religion</strong>. Meditation can be practiced within many different religions. The ideas are based primarily on <strong>personal experience, meditation, awareness, and observation of the mind</strong>.</p>
     <h3>Do I need to be advanced in meditation to understand this?</h3>
@@ -750,7 +826,7 @@ a:hover { text-decoration: underline; }
 </section>
 
 <div class="books">
-    <h2>Books by Charlie</h2>
+    <h2 id="books">Books by Charlie</h2>
     <p>If you would like to explore these ideas further, I have also written several books that continue the exploration of awareness, stillness, and consciousness.</p>
 
     <div class="book">
@@ -793,14 +869,36 @@ a:hover { text-decoration: underline; }
 </div><!-- End English content -->
 
 <div id="thai-content">
-    <h2>บทนำ</h2>
+    <h2 id="thai-introduction">บทนำ</h2>
     <div class="extended-post">
         การทำสมาธิในแบบของผมเกิดจากประสบการณ์และความเข้าใจที่ค่อย ๆ พัฒนาขึ้นจากการฝึกฝนและสังเกตตนเอง เว็บไซต์นี้จึงไม่ได้มีจุดประสงค์เพื่อสอนตามรูปแบบใดรูปแบบหนึ่งโดยเฉพาะ แต่ต้องการแบ่งปันมุมมองและสิ่งที่ผมได้เรียนรู้จากการเฝ้ามองความคิดและอารมณ์ ทั้งในขณะทำสมาธิและในชีวิตประจำวัน
         <br><br>
         ผมหวังว่าประสบการณ์เหล่านี้จะเป็นประโยชน์ต่อผู้ที่กำลังค้นหาความสงบ ความเข้าใจในตัวเอง และวิธีใช้ชีวิตท่ามกลางสิ่งต่าง ๆ ที่เข้ามากระทบจิตใจ โดยยังคงใช้ชีวิตและมีปฏิสัมพันธ์กับโลกใบนี้ได้ตามปกติ
     </div>
 
-    <h2>สิ่งที่คุณจะค้นพบ</h2>
+<nav class="contents-box" id="thai-contents" aria-label="สารบัญ">
+    <h2>สารบัญ</h2>
+    <p>เลือกหัวข้อเพื่อไปยังเนื้อหาที่ต้องการได้โดยตรง</p>
+    <div class="contents-links">
+        <a href="#thai-discover">สิ่งที่คุณจะค้นพบ</a>
+        <a href="#thai-meditation-approach">แนวทางการทำสมาธิ</a>
+        <a href="#thai-calmness-understanding">จากความสงบสู่ความเข้าใจตนเอง</a>
+        <a href="#thai-thoughts-emotions">การเข้าใจความคิดและอารมณ์</a>
+        <a href="#thai-automatic-awareness">ความนิ่งของจิตและการรู้ตัว</a>
+        <a href="#thai-stillness-emptiness">จากความนิ่งสู่ความว่าง</a>
+        <a href="#thai-life-in-emptiness">การใช้ชีวิตอยู่กับความว่าง</a>
+        <a href="#thai-summary">บทสรุป</a>
+        <a href="#thai-practice">วิธีฝึกสมาธิ</a>
+        <a href="#thai-self-being">ตัวตนแห่งการดำรงอยู่</a>
+        <a href="#thai-vanishing-self">การเลือนหายของตัวตน</a>
+        <a href="#thai-acknowledgement-self">การตระหนักรู้ถึงตัวตน</a>
+        <a href="#thai-self">ตัวตน</a>
+        <a href="#thai-mind-transformation">การเปลี่ยนแปลงของจิตใจ</a>
+        <a href="#thai-beyond-stillness">Going Beyond Stillness</a>
+    </div>
+</nav>
+
+    <h2 id="thai-discover">สิ่งที่คุณจะค้นพบ</h2>
 
 <ol>
     <li>
@@ -839,7 +937,7 @@ a:hover { text-decoration: underline; }
     </li>
 </ol>
     
-    <h2>1. แนวทางการทำสมาธิในแบบของผม</h2>
+    <h2 id="thai-meditation-approach">1. แนวทางการทำสมาธิในแบบของผม</h2>
     <div class="extended-post">
         มุมมองและแนวทางการทำสมาธิของผมอาจแตกต่างจากแนวทางทั่วไป เพราะผมไม่ได้มองว่าสมาธิเป็นเพียงการฝึกจิตในช่วงเวลาที่เรานั่งหลับตาอยู่ในสถานที่สงบเท่านั้น
         <br><br>
@@ -853,7 +951,7 @@ a:hover { text-decoration: underline; }
     </div>
 
 <section>
-    <h2>2. จากความสงบสู่ความเข้าใจตนเอง</h2>
+    <h2 id="thai-calmness-understanding">2. จากความสงบสู่ความเข้าใจตนเอง</h2>
 
     <p>
         จุดมุ่งหมายของการทำสมาธิ คือการทำจิตใจให้สงบ
@@ -897,7 +995,7 @@ a:hover { text-decoration: underline; }
 
 
 <section>
-    <h2>3. การเข้าใจความคิดและอารมณ์ของตนเอง</h2>
+    <h2 id="thai-thoughts-emotions">3. การเข้าใจความคิดและอารมณ์ของตนเอง</h2>
 
     <p>
         เมื่อเราสามารถทำจิตใจให้เกิดความสงบและมีความมั่นคงได้
@@ -946,7 +1044,7 @@ a:hover { text-decoration: underline; }
 
 
 <section>
-    <h2>4. ความนิ่งของจิตและการป้องกันตนเองโดยอัตโนมัติ</h2>
+    <h2 id="thai-automatic-awareness">4. ความนิ่งของจิตและการป้องกันตนเองโดยอัตโนมัติ</h2>
 
     <p>
         เมื่อเราฝึกสมาธิอย่างต่อเนื่อง เราไม่ได้ฝึกเพียงการทำจิตใจให้สงบในช่วงเวลาที่นั่งสมาธิเท่านั้น
@@ -1019,7 +1117,7 @@ a:hover { text-decoration: underline; }
 
 
 <section>
-    <h2>5. จากความนิ่งสู่ความว่าง</h2>
+    <h2 id="thai-stillness-emptiness">5. จากความนิ่งสู่ความว่าง</h2>
 
     <p>
         เมื่อเราฝึกสมาธิจนจิตใจมีความสงบและมั่นคงมากขึ้น
@@ -1109,7 +1207,7 @@ a:hover { text-decoration: underline; }
 </section>
 
 <section>
-    <h2>6. การใช้ชีวิตอยู่กับความว่าง</h2>
+    <h2 id="thai-life-in-emptiness">6. การใช้ชีวิตอยู่กับความว่าง</h2>
 
     <p>
         เมื่อเราเริ่มคุ้นเคยกับความนิ่งและความว่างจากการทำสมาธิ
@@ -1176,7 +1274,7 @@ a:hover { text-decoration: underline; }
 
 <section>
    
-    <h2>บทสรุป</h2>
+    <h2 id="thai-summary">บทสรุป</h2>
 
     <p>
         แนวคิดสำคัญของบทนี้คือ
@@ -1239,7 +1337,7 @@ a:hover { text-decoration: underline; }
 </section>
 
 <section>
-    <h2>วิธีฝึกสมาธิจากประสบการณ์ของผม</h2>
+    <h2 id="thai-practice">วิธีฝึกสมาธิจากประสบการณ์ของผม</h2>
 
     <h3>1. เริ่มต้นด้วยท่านั่งที่สบาย</h3>
 
@@ -1338,7 +1436,7 @@ a:hover { text-decoration: underline; }
 <img src="AdvancedJourney.png" alt="The Advanced Meditation Journey" class="advanced-journey-image">
 
 
-<h2>ตัวตนแห่งการดำรงอยู่ — The Self-Being</h2>
+<h2 id="thai-self-being">ตัวตนแห่งการดำรงอยู่ — The Self-Being</h2>
 
 <p>เมื่อจิตใจสงบลงอย่างลึกซึ้ง เราอาจเริ่มสัมผัสถึงบางสิ่งที่แตกต่างจากประสบการณ์ในชีวิตประจำวัน นั่นคือการรับรู้ถึงการดำรงอยู่ของตัวเอง โดยไม่จำเป็นต้องอาศัยความคิด ความรู้สึก หรือสิ่งเร้าจากภายนอกมาเป็นจุดสนใจ</p>
 
@@ -1349,7 +1447,7 @@ a:hover { text-decoration: underline; }
 <p>สำหรับผม นี่คือจุดเริ่มต้นของการทำความรู้จักกับตัวตนในอีกมิติหนึ่งของประสบการณ์ เป็นการค้นพบความสงบที่ไม่ได้ขึ้นอยู่กับสิ่งที่เกิดขึ้นรอบตัวเพียงอย่างเดียว</p>
 
 
-<h2>การเลือนหายของตัวตน — The Vanishing of the Self</h2>
+<h2 id="thai-vanishing-self">การเลือนหายของตัวตน — The Vanishing of the Self</h2>
 
 <p>เมื่อความสงบนิ่งลึกซึ้งขึ้น ความรู้สึกที่เคยเชื่อมโยงเรากับร่างกาย ความคิด และสิ่งแวดล้อม อาจค่อย ๆ เปลี่ยนแปลงไป</p>
 
@@ -1362,7 +1460,7 @@ a:hover { text-decoration: underline; }
 <p>นี่ไม่จำเป็นต้องหมายความว่าจิตแยกออกจากร่างกายจริง ๆ แต่เป็นการสำรวจประสบการณ์ภายในที่อาจเกิดขึ้นเมื่อจิตสงบนิ่งอย่างลึกซึ้ง</p>
 
 
-<h2>การตระหนักรู้ถึงตัวตน — The Acknowledgement of the Self</h2>
+<h2 id="thai-acknowledgement-self">การตระหนักรู้ถึงตัวตน — The Acknowledgement of the Self</h2>
 
 <p>เมื่อเราเริ่มสังเกตความแตกต่างระหว่างความว่างเปล่าที่รับรู้ได้ กับการรับรู้ถึงความว่างเปล่านั้น เราจะได้พบกับคำถามที่ลึกซึ้งยิ่งขึ้น</p>
 
@@ -1375,7 +1473,7 @@ a:hover { text-decoration: underline; }
 <p>เราไม่จำเป็นต้องกำจัดทุกความคิด หรือปฏิเสธทุกความรู้สึก เพียงแต่เรียนรู้ที่จะไม่ถูกสิ่งเหล่านั้นครอบงำอยู่ตลอดเวลา</p>
 
 
-<h2>ตัวตน — The Self</h2>
+<h2 id="thai-self">ตัวตน — The Self</h2>
 
 <p>เมื่อความสนใจไม่ถูกดึงไปตามความคิดและความรู้สึกอยู่เสมอ เราอาจเริ่มมองเห็นความแตกต่างระหว่างสิ่งที่เกิดขึ้นภายในจิตใจกับการตระหนักรู้ถึงสิ่งเหล่านั้น</p>
 
@@ -1388,7 +1486,7 @@ a:hover { text-decoration: underline; }
 <p>สิ่งสำคัญคือการเรียนรู้ที่จะสังเกต โดยไม่รีบด่วนตัดสินว่าประสบการณ์นั้นหมายถึงอะไร</p>
 
 
-<h2>การตระหนักรู้ — The Acknowledgement</h2>
+<h2 id="thai-acknowledgement">การตระหนักรู้ — The Acknowledgement</h2>
 
 <p>เมื่อจิตสงบนิ่งมากขึ้น ความคิดอาจเกิดขึ้นน้อยลง ความรู้สึกทางกายอาจไม่ดึงความสนใจมากเหมือนเดิม และการรับรู้อาจมีลักษณะเรียบง่ายขึ้น จนแทบไม่มีสิ่งใดต้องติดตามหรือเข้าไปจัดการ</p>
 
@@ -1401,7 +1499,7 @@ a:hover { text-decoration: underline; }
 <p>บางครั้ง ความลึกซึ้งของการทำสมาธิอาจไม่ได้อยู่ที่การได้พบสิ่งใหม่ แต่อยู่ที่การได้เห็นสิ่งที่เกิดขึ้นภายในตัวเรา โดยไม่จำเป็นต้องเข้าไปเปลี่ยนแปลงมันทุกครั้ง</p>
 
 
-<h2>การเปลี่ยนแปลงของจิตใจ — The Transformation of the Mind</h2>
+<h2 id="thai-mind-transformation">การเปลี่ยนแปลงของจิตใจ — The Transformation of the Mind</h2>
 
 <p>สิ่งที่มีความหมายที่สุดสำหรับผม ไม่ใช่เพียงการเข้าสู่สภาวะสงบนิ่งระหว่างการทำสมาธิ แต่คือสิ่งที่เราเรียนรู้จากสภาวะนั้น และนำกลับมาใช้ในชีวิตจริง</p>
 
@@ -1416,7 +1514,7 @@ a:hover { text-decoration: underline; }
 <p><strong>ท้ายที่สุดแล้ว คุณค่าของความสงบอาจไม่ได้อยู่ที่ว่าเราสามารถไปได้ลึกเพียงใดในระหว่างการทำสมาธิ แต่อยู่ที่ว่า เมื่อเรากลับมาใช้ชีวิตตามปกติ เรายังคงมีอิสระที่จะคิด รู้สึก เลือก และดำเนินชีวิตอย่างที่ต้องการได้มากขึ้นเพียงใด</strong></p>
 
     
-<section id="beyond-stillness">
+<section id="thai-beyond-stillness">
 
     <h2>ความสงบ - Going Beyond Stillness</h2>
 
@@ -1515,6 +1613,9 @@ a:hover { text-decoration: underline; }
     <p>WhatsApp: <a href="https://wa.me/66948301764" target="_blank" rel="noopener noreferrer">Chat with me on WhatsApp</a></p>
 </div>
 
+
+<a class="quick-contents" href="#english-contents" id="quick-contents" onclick="return goToContents(event)" aria-label="Back to table of contents">Contents ↑</a>
+
 <div class="footer-note">
     My Meditation — A personal journey toward calmness, awareness and greater freedom.
 </div>
@@ -1537,6 +1638,16 @@ function showBeing() { toggleDescription("being-description"); }
 function showOutlook() { toggleDescription("outlook-description"); }
 function showLife() { toggleDescription("life-description"); }
 
+
+function goToContents(event) {
+    if (event) event.preventDefault();
+    const thai = document.getElementById("thai-content");
+    const isThai = thai && window.getComputedStyle(thai).display !== "none";
+    const target = document.getElementById(isThai ? "thai-contents" : "english-contents");
+    if (target) target.scrollIntoView({ behavior: "smooth", block: "start" });
+    return false;
+}
+
 function setLanguage(language) {
     const englishContent = document.getElementById("english-content");
     const thaiContent = document.getElementById("thai-content");
@@ -1549,12 +1660,14 @@ function setLanguage(language) {
         thaiButton.classList.add("active");
         englishButton.classList.remove("active");
         document.documentElement.lang = "th";
+        document.getElementById("quick-contents").textContent = "สารบัญ ↑";
     } else {
         englishContent.style.display = "block";
         thaiContent.style.display = "none";
         englishButton.classList.add("active");
         thaiButton.classList.remove("active");
         document.documentElement.lang = "en";
+        document.getElementById("quick-contents").textContent = "Contents ↑";
     }
 }
 </script>
